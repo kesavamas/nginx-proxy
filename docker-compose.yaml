@@ -6,8 +6,8 @@ services:
             dockerfile: Dockerfile
         container_name: nginx_proxy
         restart: unless-stopped
-        network_mode: 
-            - "nginx-network"
+        networks: 
+            - nginx-network
         ports:
             - "80:80"
             - "443:443"
