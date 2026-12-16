@@ -18,7 +18,7 @@ jobs:
                   key: ${{ secrets.VPS_SSH_KEY }}
                   script_stop: true
                   script: |
-                      cd prognet_C_klp_04
+                      cd nginx-proxy
                       git reset --hard
                       git pull origin
-                      sudo docker compose -f backend-compose.yaml up -d --build
+                      sudo docker compose up -d --build
