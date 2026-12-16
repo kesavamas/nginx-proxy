@@ -6,10 +6,11 @@ services:
             dockerfile: Dockerfile
         container_name: nginx_proxy
         restart: unless-stopped
+        network_mode: 
+            - "nginx-network"
         ports:
             - "80:80"
             - "443:443"
 networks:
-    backend-network:
     nginx-network:
       external: true
