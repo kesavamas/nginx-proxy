@@ -11,6 +11,9 @@ services:
         ports:
             - "80:80"
             - "443:443"
+        volumes:
+            - /opt/env/ssl/origin.pem:/etc/ssl/origin.pem:ro
+            - /opt/env/ssl/origin.key:/etc/ssl/origin.key:ro
 networks:
     nginx-network:
       external: true
