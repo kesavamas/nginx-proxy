@@ -1,5 +1,7 @@
 services:
     nginx:
+        extra_hosts:
+            - "host.docker.internal:host-gateway"
         image: local/nginx-proxy
         build:
             context: .
@@ -14,6 +16,8 @@ services:
         volumes:
             - /opt/env/ssl/origin.pem:/etc/ssl/origin.pem:ro
             - /opt/env/ssl/origin.key:/etc/ssl/origin.key:ro
+            - /etc/letsencrypt/live/mail.kesava.web.id/fullchain.pem:/etc/letsencrypt/live/mail.kesava.web.id/fullchain.pem:ro
+            - /etc/letsencrypt/live/mail.kesava.web.id/privkey.pem:/etc/letsencrypt/live/mail.kesava.web.id/privkey.pem:ro
 networks:
     nginx-network:
       external: true
